@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+void main() {
+  runApp(MyApp());
+}
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Water(),
+    );
+  }
+}
+class Water extends StatefulWidget {
+  @override
+  State<Water> createState() => _Water();
+}
+class _Water extends State<Water> {
+  int counter = 0;
+  void increase() {
+    setState(() {
+      if (counter < 8) {
+        counter++;
+      }
+    });
+  }
+  void decrease() {
+    setState(() {
+      if (counter > 0) {
+        counter--;
+      }
+    });
+  }
+  void reset() {
+    setState(() {
+      counter = 0;
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        title: Text(
+          "Water Tracker",
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        backgroundColor: Colors.blue,
+        actions: [
+          IconButton(
+            onPressed: reset,
+            icon: Icon(Icons.refresh),
+            color: Colors.white,
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.local_drink,
+                    size: 130,
+                    color: Colors.blue,
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    "$counter / 8 Cups",
+                    style: TextStyle(
+                      fontSize: 44,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(
+              left: 25,
+              right: 25,
+              bottom: 35,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: 72,
+                  height: 72,
+                  child: FloatingActionButton(
+                    onPressed: decrease,
+                    backgroundColor: Colors.blue,
+                    child: Icon(
+                      Icons.remove,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 72,
+                  height: 72,
+                  child: FloatingActionButton(
+                    onPressed: increase,
+                    backgroundColor: Colors.blue,
+                    child: Icon(
+                      Icons.add,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
